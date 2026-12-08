@@ -1,8 +1,8 @@
 // Last Contract Ultimate Edition service worker.
-const CACHE = 'last-contract-ultimate-v5';
+const CACHE = 'last-contract-ultimate-v6';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './game.css',
-  './campaign-expansion.js', './progression.js', './game.js', './multiplayer-client.js',
+  './campaign-expansion.js', './progression.js', './game.js', './ultimate-upgrade.js', './multiplayer-client.js',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
@@ -16,12 +16,12 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => { const copy=response.clone(); caches.open(CACHE).then(cache=>cache.put('./index.html',copy)); return response; }).catch(()=>caches.match('./index.html')));
+    event.respondWith(fetch(request).then(response => { const copy = response.clone(); caches.open(CACHE).then(cache => cache.put('./index.html', copy)); return response; }).catch(() => caches.match('./index.html')));
     return;
   }
   if (url.origin === location.origin || url.hostname.endsWith('gstatic.com') || url.hostname.endsWith('googleapis.com')) {
     event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
-      if (response.ok || response.type === 'opaque') { const copy=response.clone(); caches.open(CACHE).then(cache=>cache.put(request,copy)); }
+      if (response.ok || response.type === 'opaque') { const copy = response.clone(); caches.open(CACHE).then(cache => cache.put(request, copy)); }
       return response;
     })));
   }
